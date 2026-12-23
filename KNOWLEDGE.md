@@ -39,7 +39,8 @@
 - `C:\job\project\newblog\deploy\서버담당자-설치가이드.md` — 서버 담당자에게 전달하는 기술 문서
 - `C:\job\project\newblog\deploy\apache-blog.conf` · `C:\job\project\newblog\deploy\resin-blog.xml` — 함께 전달하는 설정 파일
 - `C:\job\project\newblog\tools\set-identity.py` — 주소·폴더·저장소 확정 시 일괄 변경
-- 집필 기준은 기존 블로그 것을 복사해 둠: `C:\job\project\newblog\_writing-guide.md` · `_facts.md` · `_product-lms.md` · `_product-wecandeo.md`
+- 집필 기준·사실·제품 시트는 기존 블로그의 정본을 함께 쓴다(사본 없음): `C:\job\project\malgnblog\_writing-guide.md` · `_facts.md` · `_product-lms.md` · `_product-wecandeo.md`
+- 구글 스팸 방지 규칙 정본: `C:\Users\tantan\.claude\knowledge\blog\google-spam-guard.md`
 
 ## 5. 금지·주의
 
