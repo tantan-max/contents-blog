@@ -3,10 +3,10 @@
 
 ## 진행 중
 - 엔진 복제 완료(기존 blog.malgnsoft.com과 같은 빌드·배포·관리자 콘솔). 로컬 빌드 통과, 공개 글 1편
-- 주소·이름·서버 폴더·저장소는 임시값 `newblog` — 확정되면 `python -I tools/set-identity.py ...` 한 번
+- 주소 **contents.malgnsoft.com** 확정·반영(12-23). 서버 폴더 `/home/contents` · 저장소 `tantan-max/contents-blog`
 
 ## 다음 게이트 (순서대로)
-1. 마스터: 주소·블로그 이름 확정 → set-identity 실행
+1. 마스터: 블로그 이름 확정(지금은 "맑은소프트 블로그" 그대로)
 2. 마스터: 공개할 글 묶음 확정(지금 1편 + 97편 draft). 내부 링크가 이어지는 묶음 단위로 고른다
 3. GitHub 공개 저장소 생성·push(첫 Actions 실행으로 `deploy` 브랜치 생성) — 외부 발신이라 마스터 승인 후
 4. DNS A 레코드 추가(hostit.co.kr) → 서버 담당자 설치 요청 (`docs/서버담당자-요청-가이드-gamma.md`)

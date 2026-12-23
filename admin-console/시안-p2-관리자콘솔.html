@@ -297,7 +297,7 @@ var DEV="normal";            // (구 상태-시연 잔재. 항상 normal — 아
 /* ---- 글감(대기중) ----
    /api/stats?topics=1 → {ok,catalog,generated,count,trashCount,topics[],trash[],orphan[]}
    카탈로그는 빌드가 WEB-INF/topics.json 으로 올리고(브라우저 직접 접근 차단),
-   삭제 기록은 서버 /home/newblog/data/topics-deleted.json 에 쌓인다 — 배포가 돌아도 안 지워진다.
+   삭제 기록은 서버 /home/contents/data/topics-deleted.json 에 쌓인다 — 배포가 돌아도 안 지워진다.
    이 화면이 하는 일은 '받아 그리기'와 '지우기/되살리기' 둘뿐이다. */
 var TOPICS=[];               // 살아 있는 글감
 var TOPICS_TRASH=[];         // 지운 글감(휴지통 — 되살릴 수 있다)

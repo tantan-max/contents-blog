@@ -1,4 +1,4 @@
-"""newblog.malgnsoft.com Search Console 조회 도구 (조회 전용).
+"""contents.malgnsoft.com Search Console 조회 도구 (조회 전용).
 
 인증: OAuth 사용자 승인(tantan@malgnsoft.com) — 토큰은 저장소 밖에 둔다.
   클라이언트  C:/Users/tantan/.secrets/gsc-malgnblog-oauth-client.json
@@ -16,7 +16,7 @@ from datetime import datetime, timedelta, timezone
 from google.oauth2.credentials import Credentials
 from google.auth.transport.requests import Request, AuthorizedSession
 
-SITE = "https://newblog.malgnsoft.com/"
+SITE = "https://contents.malgnsoft.com/"
 TOKEN = "C:/Users/tantan/.secrets/gsc-malgnblog-token.json"
 API = "https://searchconsole.googleapis.com"
 KST = timezone(timedelta(hours=9))

@@ -1,16 +1,16 @@
-# newblog — 프로젝트 규칙 (구글 채널 블로그, 임시 이름)
+# contents.malgnsoft.com — 프로젝트 규칙 (구글 채널 블로그)
 
-맑은소프트 구글 검색 전용 블로그(임시 주소 newblog.malgnsoft.com). 엔진·규칙은 기존 블로그(C:\job\project\malgnblog)를 그대로 따른다.
+맑은소프트 구글 검색 전용 블로그(contents.malgnsoft.com). 엔진·규칙은 기존 블로그(C:\job\project\malgnblog)를 그대로 따른다.
 착수 전 `KNOWLEDGE.md` 를 먼저 연다. 주소·이름이 확정되면 `tools/set-identity.py` 로 일괄 변경.
 
 ## 빌드 / 배포
 - 빌드: `pip install -r requirements.txt && python build.py` → 산출물 `_deploy/public`
 - 배포: **자체 웹서버** (Rocky Linux 9.5 / Apache 2.4.62 / Resin 4.0.67)
   - `main` push → GitHub Actions 빌드 → `deploy` 브랜치(`public_html/` 아래) → Actions가 배포 뒤 `/api/update` 를 불러 서버가 `git reset`(cron 없음, 기존 블로그와 같음)
-  - 서버: git 루트 `/home/newblog` · 웹루트 `/home/newblog/public_html` · 데이터 `/home/newblog/data`
+  - 서버: git 루트 `/home/contents` · 웹루트 `/home/contents/public_html` · 데이터 `/home/contents/data`
   - 설정·설치문서는 `deploy/` (`apache-blog.conf` · `resin-blog.xml` · 서버담당자-설치가이드)
 - 조회수 집계는 **Resin JSP** — 소스 `server/WEB-INF/`, 빌드가 웹루트 `WEB-INF/`로 복사.
-  `/api/track`(수집) · `/api/stats`(대시보드용 JSON) · 저장 `/home/newblog/data/stats.tsv`
+  `/api/track`(수집) · `/api/stats`(대시보드용 JSON) · 저장 `/home/contents/data/stats.tsv`
 
 ## 예약 발행
 - 원고 front matter 에 `publish_at: 2026-08-10 09:00` (KST, 시각 생략 시 00:00). 그 시각 전까지는
@@ -20,7 +20,7 @@
   실제 노출은 **예약 시각 + 최대 15분**(GitHub schedule 은 정시를 보장하지 않는다)
 - `draft: true` 는 예약보다 우선한다(항상 숨김). 예약을 취소하려면 publish_at 을 지우거나 미래로 미룬다
 - publish_at 형식이 틀리면 **빌드가 멈춘다.** 오타를 무시하면 예약 글이 즉시 공개되기 때문
-- 서버 반영: 저장소 Secret `BLOG_ADMIN_PW`(= 서버 `/home/newblog/data/admin.pw`)가 등록돼 있으면
+- 서버 반영: 저장소 Secret `BLOG_ADMIN_PW`(= 서버 `/home/contents/data/admin.pw`)가 등록돼 있으면
   Actions 가 배포 후 `/api/update` 를 호출해 자동 반영. 없으면 `/gamma` 의 [프로그램 갱신] 버튼을 눌러야 뜬다
 - 예약 글은 **관리자 콘솔 `/gamma2`** 에서 `🕘 예약` 상태로 보인다(사이트에는 없음)
 
@@ -38,7 +38,7 @@
   Actions 빌드 → `deploy` 브랜치 → **[프로그램 갱신]** 을 눌러야 사이트에 뜬다(저장 = 발행 아님)
 - **서버에 직접 쓰지 않는 이유**: `update.jsp` 의 `git reset --hard` 가 워킹트리를 원격에 맞추므로
   서버 로컬 변경은 다음 갱신 때 소멸한다. 원고의 진실은 원격 `main` 이다
-- **서버 준비물**: `/home/newblog/data/github.token`(fine-grained PAT, Contents:write, 0600).
+- **서버 준비물**: `/home/contents/data/github.token`(fine-grained PAT, Contents:write, 0600).
   없으면 저장이 `503 no_token` 으로 막힌다 — 절차는 `deploy/서버담당자-설치가이드.md` 3-7
 - **front matter 는 통째로 다시 쓰지 않는다.** 콘솔이 아는 키의 '그 줄만' 갈아끼운다
   (`fmSet`). `faq`·`tags`·`cluster`·`thumbnail` 처럼 build.py 가 안 읽는 필드를
@@ -53,7 +53,7 @@
 ## 단일 출처(SSOT) — 충돌 시 이게 최우선
 - **사실·수치** = `_facts.md` (모든 글의 팩트 SSOT)
 - **제품 기능·사양 인용** = `_product-lms.md`(맑은이러닝 LMS) · `_product-wecandeo.md`(위캔디오). 이 둘 밖의 제품 스펙 서술 금지
-- **집필 기준** = `_writing-guide.md` 10원칙 + **「반복 뼈대·AI 문체 방지 규칙」 D 체크리스트**를 통과해야 발행 후보. 글을 쓰거나 위임·검수하기 전에 반드시 연다(위임 시 전체 경로 `C:\job\project\newblog\_writing-guide.md`를 브리프 첫 줄에 적는다). 톤 = `C:\job\project\malgnblog\04_홍보_톤앤매너.md`(기존 블로그 것을 참조)
+- **집필 기준** = `_writing-guide.md` 10원칙 + **「반복 뼈대·AI 문체 방지 규칙」 D 체크리스트**를 통과해야 발행 후보. 글을 쓰거나 위임·검수하기 전에 반드시 연다(위임 시 전체 경로 `C:\job\project\contents-blog\_writing-guide.md`를 브리프 첫 줄에 적는다). 톤 = `C:\job\project\malgnblog\04_홍보_톤앤매너.md`(기존 블로그 것을 참조)
 
 ## 콘텐츠 규칙
 - 배합: 정보(TOFU) 50 / 실무(MOFU) 35 / 제품·홍보(BOFU) 15

@@ -4,7 +4,7 @@
 ## 1. 한 줄 정의와 현재 단계
 
 맑은소프트의 **구글 검색 전용** 블로그. 주제는 기존 블로그(blog.malgnsoft.com)와 겹쳐도 되고, **구글 노출만 이쪽으로 옮긴다.**
-지금: 0차, 엔진 복제와 서버 설치 요청서 준비까지 끝남. 주소·이름 확정, 공개 글 묶음 확정, 서버 설치를 기다리는 중.
+지금: 0차, 엔진 복제와 서버 설치 요청서 준비까지 끝남. 주소 확정(contents.malgnsoft.com). 블로그 이름 확정, 공개 글 묶음 확정, 서버 설치를 기다리는 중.
 
 ## 2. 확정 사실 (지어내지 말 것)
 
@@ -13,10 +13,10 @@
 - 저장소: **공개**(서버가 자격증명 없이 받아가는 기존 방식 준용). 계정 tantan-max
 - 서버 실행 계정: 기존 블로그와 같은 `blog` 계정을 재사용
 - 기존 블로그의 구글 실적(2026-12-23 실측): 90일 노출·클릭 0, 사이트맵 102개 중 색인 0 — "크롤링됨-미색인" 위주, 기술 차단은 없음
-- 사이트 주소: [미정] — 임시값 `newblog.malgnsoft.com`
+- 사이트 주소: **`contents.malgnsoft.com`** (2026-12-23 마스터 확정)
 - 블로그 이름: [미정] — 임시로 기존 이름 "맑은소프트 블로그" 유지
-- 서버 폴더: [미정] — 임시값 `/home/newblog`
-- 저장소 이름: [미정] — 임시값 `tantan-max/newblog`
+- 서버 폴더: `/home/contents` (감마 기본값, 마스터 이의 없으면 확정)
+- 저장소 이름: `tantan-max/contents-blog` (감마 기본값, 생성 전이라 변경 가능)
 - 공개 글 묶음: [미정] — 지금은 1편(`training-subsidy-below-80-percent-progress`)만 공개, 97편은 `draft: true`
 
 ## 3. 결정과 이유
@@ -24,21 +24,21 @@
 - 2026-12-23 기존 블로그는 구글에서만 빼고 다른 채널(네이버·다음)에는 남긴다 — 왜: 마스터 지시("노출 채널만 다르게") / 방법: 기존 블로그에 `<meta name="googlebot" content="noindex">`. robots.txt 차단은 쓰지 않는다(noindex를 못 읽어 주소만 남는다)
 - 2026-12-23 Search Console의 기존 속성은 noindex가 반영된 걸 확인한 뒤에 지운다 — 왜: 속성 삭제만으로는 구글에서 빠지지 않는다
 - 2026-12-23 원고 98편을 전부 복사하되 1편만 공개 — 왜: 그대로 옮기면 기존 블로그와 같은 이유로 색인이 안 될 가능성이 크다. 글끼리 내부 링크가 촘촘해서 1편을 공개하면 연결된 글이 줄줄이 필요해진다 → 공개 묶음은 마스터가 확정
-- 2026-12-23 임시 이름을 한 토큰(`newblog`)으로 통일 — 왜: 확정 후 `tools/set-identity.py` 한 번으로 바꾸려고
+- 2026-12-23 주소 `contents.malgnsoft.com` 확정 → set-identity로 일괄 변경(162곳). 폴더 이름도 `C:\job\project\contents-blog` 로 바꿈
 
 ## 4. 산출물 지도
 
-- `C:\job\project\newblog\STATUS.md` — 진행 현황(단일 출처)
-- `C:\job\project\newblog\CLAUDE.md` — 빌드·배포·콘텐츠 규칙
-- `C:\job\project\newblog\docs\서버담당자-요청-가이드-gamma.md` — 마스터용: 서버 담당자에게 무엇을 어떻게 말할지
-- `C:\job\project\newblog\deploy\서버담당자-설치가이드.md` — 서버 담당자에게 전달하는 기술 문서
-- `C:\job\project\newblog\deploy\apache-blog.conf` · `C:\job\project\newblog\deploy\resin-blog.xml` — 함께 전달하는 설정 파일
-- `C:\job\project\newblog\tools\set-identity.py` — 주소·폴더·저장소 확정 시 일괄 변경
-- 집필 기준은 기존 블로그 것을 복사해 둠: `C:\job\project\newblog\_writing-guide.md` · `_facts.md` · `_product-lms.md` · `_product-wecandeo.md`
+- `C:\job\project\contents-blog\STATUS.md` — 진행 현황(단일 출처)
+- `C:\job\project\contents-blog\CLAUDE.md` — 빌드·배포·콘텐츠 규칙
+- `C:\job\project\contents-blog\docs\서버담당자-요청-가이드-gamma.md` — 마스터용: 서버 담당자에게 무엇을 어떻게 말할지
+- `C:\job\project\contents-blog\deploy\서버담당자-설치가이드.md` — 서버 담당자에게 전달하는 기술 문서
+- `C:\job\project\contents-blog\deploy\apache-blog.conf` · `C:\job\project\contents-blog\deploy\resin-blog.xml` — 함께 전달하는 설정 파일
+- `C:\job\project\contents-blog\tools\set-identity.py` — 주소·폴더·저장소 확정 시 일괄 변경
+- 집필 기준은 기존 블로그 것을 복사해 둠: `C:\job\project\contents-blog\_writing-guide.md` · `_facts.md` · `_product-lms.md` · `_product-wecandeo.md`
 
 ## 5. 금지·주의
 
 - 기존 블로그(`C:\job\project\malgnblog`)의 서버 폴더 `/home/blog`, cron `/etc/cron.d/malgnblog`, 로그 `blog.*.log` 와 이름이 겹치면 안 된다
-- 비밀번호 기본값 `gamma` 는 공개 저장소에 적혀 있다 — 설치 때 반드시 `/home/newblog/data/admin.pw` 로 교체
+- 비밀번호 기본값 `gamma` 는 공개 저장소에 적혀 있다 — 설치 때 반드시 `/home/contents/data/admin.pw` 로 교체
 - JSP를 고친 배포는 `server/WEB-INF/web.xml` 의 `deployRev` 를 함께 올린다(안 올리면 서버가 옛 컴파일본을 쓴다)
 - `C:\job\project\agent-training\bench\` · `inputs\keys\` 경로는 적지 않는다 (전역 원칙)

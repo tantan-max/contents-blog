@@ -230,7 +230,7 @@
     return;
   }
 
-  String repo    = cfg(ctx, "githubRepo", "tantan-max/newblog");
+  String repo    = cfg(ctx, "githubRepo", "tantan-max/contents-blog");
   String branch  = cfg(ctx, "githubBranch", "main");
   String dir     = cfg(ctx, "githubArticleDir", "articles");
   int timeoutMs  = 10000;

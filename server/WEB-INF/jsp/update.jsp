@@ -2,7 +2,7 @@
 <%@ include file="/WEB-INF/jsp/stats-store.jspf" %>
 <%--
   POST /api/update?pw=...  — 관리자 대시보드(/gamma/)의 "프로그램 갱신" 버튼이 호출한다.
-  /home/newblog 에서 GitHub의 최신본을 서버로 당겨오고, git 출력을 그대로 JSON으로 돌려준다.
+  /home/contents 에서 GitHub의 최신본을 서버로 당겨오고, git 출력을 그대로 JSON으로 돌려준다.
 
   연산은 `git fetch origin <branch>` → `git reset --hard origin/<branch>` 두 단계다.
   (pull=merge 가 아니다. 이 저장소의 배포 브랜치는 GitHub Actions가 매번 통째로 갈아끼우므로,
@@ -122,7 +122,7 @@
   }
 
   try {
-    String gitDir = initParam(ctx, "gitDir", "/home/newblog");
+    String gitDir = initParam(ctx, "gitDir", "/home/contents");
     String gitBin = initParam(ctx, "gitBin", "git");
     String branch = initParam(ctx, "gitBranch", "deploy");
     long timeoutMs = 1000L * Long.parseLong(initParam(ctx, "gitTimeoutSec", "60"));

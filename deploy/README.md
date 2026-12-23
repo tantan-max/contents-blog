@@ -9,15 +9,15 @@ git push main
 GitHub Actions ─ 빌드(build.py) → 건전성 검사 → deploy 브랜치에 커밋(public_html/ 아래)
                                                         │
 웹서버 cron (2분마다) ─ git fetch + reset ──────────────┘
-                      → /home/newblog/public_html 갱신
+                      → /home/contents/public_html 갱신
 ```
 
 **서버 환경** — Rocky Linux 9.5 / Apache 2.4.62 / Resin 4.0.67
-**레이아웃** — git 루트 `/home/newblog` · 웹루트 `/home/newblog/public_html` · 데이터 `/home/newblog/data`
+**레이아웃** — git 루트 `/home/contents` · 웹루트 `/home/contents/public_html` · 데이터 `/home/contents/data`
 
 - **서버에 자격증명이 없습니다.** 공개 저장소를 읽기만 하므로 토큰·키가 필요 없습니다.
 - **서버에 빌드 환경이 없습니다.** GitHub이 빌드까지 끝냅니다. 서버는 `git`만 씁니다.
-- **deploy 브랜치의 트리 모양 = 서버의 `/home/newblog`.** 그래서 서버는 `git reset` 한 번으로 웹루트가 갱신됩니다(rsync 불필요).
+- **deploy 브랜치의 트리 모양 = 서버의 `/home/contents`.** 그래서 서버는 `git reset` 한 번으로 웹루트가 갱신됩니다(rsync 불필요).
 - **Apache가 문서를 직접 서빙하고, Resin은 `/api/*` 조회수 수집만 맡습니다.**
 
 ## 평소 사용법
@@ -43,7 +43,7 @@ git push
 
 **CLI로**:
 ```bash
-gh repo edit tantan-max/newblog --visibility public --accept-visibility-change-consequences
+gh repo edit tantan-max/contents-blog --visibility public --accept-visibility-change-consequences
 ```
 
 > 전환 전 확인 완료: 커밋된 자격증명·키는 없습니다.
@@ -63,7 +63,7 @@ gh repo edit tantan-max/newblog --visibility public --accept-visibility-change-c
 
 ### 4. DNS
 
-`newblog.malgnsoft.com` 을 회사 서버 IP로 A 레코드 **신규 추가**합니다(DNS 관리처 hostit.co.kr). 기존 blog 레코드는 건드리지 않습니다.
+`contents.malgnsoft.com` 을 회사 서버 IP로 A 레코드 **신규 추가**합니다(DNS 관리처 hostit.co.kr). 기존 blog 레코드는 건드리지 않습니다.
 
 ## 문제가 생기면
 
@@ -93,10 +93,10 @@ Netlify Functions + Blobs에 있던 기능을 Resin JSP로 다시 구현했습�
 |---|---|
 | 수집 | `POST /api/track?p=/경로/` — 모든 페이지 하단 스크립트가 호출 |
 | 조회 | `GET /api/stats?pw=...` — 관리자 대시보드가 읽는 JSON (응답 형태는 Netlify 때와 동일) |
-| 갱신 | `POST /api/update?pw=...` — 대시보드 "프로그램 갱신" 버튼. `gitDir`(기본 `/home/newblog`)에서 `git fetch` + `git reset --hard origin/deploy` 실행 후 출력 반환 |
+| 갱신 | `POST /api/update?pw=...` — 대시보드 "프로그램 갱신" 버튼. `gitDir`(기본 `/home/contents`)에서 `git fetch` + `git reset --hard origin/deploy` 실행 후 출력 반환 |
 | 대시보드 | `/gamma/` — `build.py` 의 `ADMIN_PATH` 로 바꾼다. robots.txt에는 적지 않는다(경로 광고가 되므로) |
-| 저장 | `/home/newblog/data/stats.tsv` — 텍스트 파일. DB 없음 |
-| 비밀번호 | 기본 `gamma`. 서버의 `/home/newblog/data/admin.pw` 파일이 있으면 그 값이 우선(배포 없이 변경) |
+| 저장 | `/home/contents/data/stats.tsv` — 텍스트 파일. DB 없음 |
+| 비밀번호 | 기본 `gamma`. 서버의 `/home/contents/data/admin.pw` 파일이 있으면 그 값이 우선(배포 없이 변경) |
 
 **프로그램 갱신 버튼** — cron 자동 갱신을 쓰기 어려운 환경을 위한 수동 배포 수단입니다. 관리자가
 대시보드에서 누르면 서버가 GitHub `deploy` 브랜치의 최신본을 당겨옵니다. 안전장치: 비밀번호 인증,
@@ -107,7 +107,7 @@ POST 전용, 셸 미경유(git 인자 배열 실행 → 명령 주입 불가), 6
 
 **예약 발행 때문에 GitHub Actions도 같은 엔드포인트를 부릅니다** — 원고에 예약 일시(`publish_at`)를
 걸면 그 시각에 사람이 없어도 사이트에 떠야 하므로, Actions가 배포 후 `POST /api/update`를 대신
-호출합니다. 저장소 Secret `BLOG_ADMIN_PW`(= `/home/newblog/data/admin.pw` 와 같은 값)가 등록돼 있을
+호출합니다. 저장소 Secret `BLOG_ADMIN_PW`(= `/home/contents/data/admin.pw` 와 같은 값)가 등록돼 있을
 때만 동작하고, 없으면 건너뜁니다. 서버 쪽에 추가로 설치·설정할 것은 없습니다.
 
 집계 파일은 웹루트 **밖**에 있어 배포(`git reset`)로 지워지지 않고 외부에서 읽히지도 않습니다.

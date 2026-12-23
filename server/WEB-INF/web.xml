@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   맑은소프트 블로그 — Resin 웹앱 설정
-  웹루트(/home/newblog/public_html)의 WEB-INF로 배포된다.
+  웹루트(/home/contents/public_html)의 WEB-INF로 배포된다.
 
   사이트 본문은 전부 정적 HTML이고, Resin이 맡는 것은 아래 3개뿐이다.
     POST /api/track  → 조회수 +1 (본문 없음, 204)
@@ -33,7 +33,7 @@
        Resin 실행 계정에 쓰기 권한이 있어야 한다. -->
   <context-param>
     <param-name>statsDir</param-name>
-    <param-value>/home/newblog/data</param-value>
+    <param-value>/home/contents/data</param-value>
   </context-param>
 
   <!-- 관리자 대시보드 비밀번호. statsDir/admin.pw 파일이 있으면 그 내용이 우선한다. -->
@@ -46,7 +46,7 @@
   <!-- git pull 을 실행할 디렉터리 = git 루트. 웹루트(public_html)가 아니라 그 상위다. -->
   <context-param>
     <param-name>gitDir</param-name>
-    <param-value>/home/newblog</param-value>
+    <param-value>/home/contents</param-value>
   </context-param>
   <!-- git 실행 파일. PATH에 없으면 절대경로로 바꾼다(예: /usr/bin/git). -->
   <context-param>

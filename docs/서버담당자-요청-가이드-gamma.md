@@ -3,8 +3,8 @@
 기존 블로그(blog.malgnsoft.com)를 설치할 때와 같은 방식을 그대로 따른다는 전제로 정리했습니다.
 서버 담당자는 이미 한 번 해 본 작업이라, **"기존 블로그와 똑같이, 이름만 다르게 하나 더"** 라고 전하는 것이 핵심입니다.
 
-> 문서 안의 `newblog` 는 임시 이름입니다. 주소가 정해지면 `tools/set-identity.py` 로 전부 바뀌니,
-> **이름을 확정한 뒤에 요청하세요.** 아래 예시는 임시 이름 그대로 적었습니다.
+> 주소는 `contents.malgnsoft.com` 으로 확정됐습니다(2026-12-23). 서버 폴더 `/home/contents`·저장소 `tantan-max/contents-blog` 는
+> 감마가 정한 기본값이라, 바꾸려면 `tools/set-identity.py` 로 한 번에 바꾼 뒤 요청하세요.
 
 ---
 
@@ -34,12 +34,12 @@ DNS가 없으면 SSL 인증서를 발급받을 수 없습니다.
 | 서버·OS·Apache·Resin | 회사 서버 | **같은 서버** | 없음 |
 | 실행 계정 | `blog` | **같은 계정 재사용** | 없음 |
 | Resin 포트 | 8080(실설치값) | **같은 포트** | 없음 |
-| 사이트 폴더 | `/home/blog` | `/home/newblog` | **신규 생성** |
-| Apache 가상호스트 | `blog.malgnsoft.com.conf` | `newblog.malgnsoft.com.conf` | **신규 추가** |
-| Resin `<host>` | `blog.malgnsoft.com` | `newblog.malgnsoft.com` | **신규 추가** |
-| SSL 인증서 | blog 용 | newblog 용 | **신규 발급**(certbot) |
-| 관리자 비밀번호 파일 | `/home/blog/data/admin.pw` | `/home/newblog/data/admin.pw` | **신규 생성** |
-| 로그 파일 | `blog.*.log` | `newblog.*.log` | 자동(설정에 들어 있음) |
+| 사이트 폴더 | `/home/blog` | `/home/contents` | **신규 생성** |
+| Apache 가상호스트 | `blog.malgnsoft.com.conf` | `contents.malgnsoft.com.conf` | **신규 추가** |
+| Resin `<host>` | `blog.malgnsoft.com` | `contents.malgnsoft.com` | **신규 추가** |
+| SSL 인증서 | blog 용 | contents 용 | **신규 발급**(certbot) |
+| 관리자 비밀번호 파일 | `/home/blog/data/admin.pw` | `/home/contents/data/admin.pw` | **신규 생성** |
+| 로그 파일 | `blog.*.log` | `contents.*.log` | 자동(설정에 들어 있음) |
 | 서버 갱신 방식 | Actions가 갱신 버튼을 대신 누름(cron 없음) | **같음** | cron 설치 불필요 |
 
 **기존 블로그는 아무것도 바뀌지 않습니다.** 폴더·설정·인증서·cron이 전부 따로라 서로 영향이 없습니다.
@@ -48,7 +48,7 @@ DNS가 없으면 SSL 인증서를 발급받을 수 없습니다.
 
 ## 3. 1차 요청 — 설치 (복사해서 보내세요)
 
-**첨부 파일 3개** (전부 `C:\job\project\newblog\deploy\` 안에 있습니다)
+**첨부 파일 3개** (전부 `C:\job\project\contents-blog\deploy\` 안에 있습니다)
 - `서버담당자-설치가이드.md` — 절차 문서
 - `apache-blog.conf` — Apache 설정
 - `resin-blog.xml` — Resin 설정
@@ -58,17 +58,17 @@ DNS가 없으면 SSL 인증서를 발급받을 수 없습니다.
 > 안녕하세요. 블로그 서버 건으로 요청드립니다.
 >
 > 지난번에 설치해 주신 blog.malgnsoft.com 과 **같은 방식으로 블로그를 하나 더** 올리려고 합니다.
-> 주소는 `newblog.malgnsoft.com` 이고, 같은 서버·같은 `blog` 계정·같은 Resin을 그대로 쓰며
+> 주소는 `contents.malgnsoft.com` 이고, 같은 서버·같은 `blog` 계정·같은 Resin을 그대로 쓰며
 > **폴더와 설정만 새로** 만들면 됩니다. 기존 블로그는 건드리지 않습니다.
 >
-> - 사이트 폴더: `/home/newblog` (git 루트) · 웹루트 `/home/newblog/public_html`
-> - 저장소: https://github.com/tantan-max/newblog (공개) · 브랜치 `deploy`
+> - 사이트 폴더: `/home/contents` (git 루트) · 웹루트 `/home/contents/public_html`
+> - 저장소: https://github.com/tantan-max/contents-blog (공개) · 브랜치 `deploy`
 > - DNS A 레코드는 추가해 두었습니다. SSL은 certbot으로 발급 부탁드립니다.
 > - 서버 갱신은 기존처럼 관리자 갱신 버튼 방식입니다. **cron은 설치하지 않으셔도 됩니다.**
 >
 > 절차는 첨부한 설치가이드 3장(3-1~3-5)과 4장(동작 확인)입니다. 3-7(글쓰기 토큰)은 나중에 따로 요청드리겠습니다.
 >
-> 관리자 비밀번호(`/home/newblog/data/admin.pw`)는 **기본값 `gamma` 를 쓰지 말고** 새 값으로 넣어 주세요.
+> 관리자 비밀번호(`/home/contents/data/admin.pw`)는 **기본값 `gamma` 를 쓰지 말고** 새 값으로 넣어 주세요.
 > 값은 제가 따로 전달드리겠습니다. (메신저·메일로 주고받지 않도록 직접 드리겠습니다)
 >
 > 설치가 끝나면 설치가이드 4장의 확인 결과와 `sudo httpd -S` 출력을 함께 알려 주시면 감사하겠습니다.
@@ -84,13 +84,13 @@ DNS가 없으면 SSL 인증서를 발급받을 수 없습니다.
 
 **마스터가 먼저 할 일**
 1. GitHub → Settings → Developer settings → Fine-grained tokens → 새 토큰
-   - 저장소: `tantan-max/newblog` 하나만 · 권한: **Contents: Read and write** 하나만 · 만료일 지정
+   - 저장소: `tantan-max/contents-blog` 하나만 · 권한: **Contents: Read and write** 하나만 · 만료일 지정
 2. 저장소 → Settings → Secrets and variables → Actions → `BLOG_ADMIN_PW` 에 관리자 비밀번호 등록
 
 **메시지**
 
 > 설치 감사합니다. 남은 1건입니다.
-> 설치가이드 **3-7(글쓰기 토큰)** 대로 `/home/newblog/data/github.token` 에 토큰을 넣어 주세요(0600, 소유자 `blog`).
+> 설치가이드 **3-7(글쓰기 토큰)** 대로 `/home/contents/data/github.token` 에 토큰을 넣어 주세요(0600, 소유자 `blog`).
 > 토큰 값은 직접 전달드리겠습니다. 3-7의 ③ 확인 명령에서 `"ok":true` 가 나오면 끝입니다.
 
 > 이 단계는 기존 블로그 때 요청서로 따로 보냈던 내용과 같습니다(`C:\job\project\malgnblog\deploy\서버담당자-요청-글쓰기토큰.html`).
@@ -113,7 +113,7 @@ DNS가 없으면 SSL 인증서를 발급받을 수 없습니다.
 
 ## 6. 설치 회신을 받으면 (감마가 확인)
 
-- [ ] `https://newblog.malgnsoft.com/` 200, 인증서 정상
+- [ ] `https://contents.malgnsoft.com/` 200, 인증서 정상
 - [ ] `POST /api/track` 204 → 관리자 화면 조회수 1 증가
 - [ ] `/WEB-INF/web.xml` 이 403 또는 404 (200이면 즉시 담당자에게 알림)
 - [ ] `/refresh` 의 [프로그램 갱신] 이 성공 응답

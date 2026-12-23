@@ -14,8 +14,8 @@
 
 ## 주요 목록
 
-- [전체 글](https://newblog.malgnsoft.com/all/)
-- [사이트맵](https://newblog.malgnsoft.com/sitemap.xml)
+- [전체 글](https://contents.malgnsoft.com/all/)
+- [사이트맵](https://contents.malgnsoft.com/sitemap.xml)
 
 ## 맑은소프트 문서 지도 (세 도메인의 역할)
 
@@ -25,7 +25,7 @@
 |---|---|---|
 | www.malgnsoft.com | 회사 사실, 제품 구성, 요금, 인증 | https://www.malgnsoft.com/llms.txt |
 | help.malgnsoft.com | 정기 배포 내역, 기능이 추가된 시점, 관리자 매뉴얼 | https://help.malgnsoft.com/llms.txt |
-| newblog.malgnsoft.com **(지금 이 문서)** | LMS 도입 검토·운영 실무, 기업교육·HRD 가이드 | https://newblog.malgnsoft.com/llms.txt |
+| contents.malgnsoft.com **(지금 이 문서)** | LMS 도입 검토·운영 실무, 기업교육·HRD 가이드 | https://contents.malgnsoft.com/llms.txt |
 
 ## 발행 주체
 

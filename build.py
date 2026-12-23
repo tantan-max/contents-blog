@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import re, os, json, markdown, html as H, datetime as _dt
 BASE=os.path.dirname(os.path.abspath(__file__)); ART=BASE+"/articles"; PREV=BASE+"/_preview"; OUT=BASE+"/_deploy/public"; _D=BASE+"/_deploy"
-SITE="https://newblog.malgnsoft.com"
+SITE="https://contents.malgnsoft.com"
 # 관리자 통계 대시보드 경로. 바꾸려면 여기 한 곳만 고치고, server/WEB-INF/jsp/track.jsp의
 # 집계 제외 조건도 같은 값으로 맞춘다(그쪽은 서버에서 도는 코드라 이 상수를 못 읽는다).
 ADMIN_PATH="gamma"
@@ -280,9 +280,9 @@ def jsonld(a,url):
 
 PAGE='''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} — 맑은소프트 블로그</title><meta name="description" content="{desc}">
-<link rel="canonical" href="https://newblog.malgnsoft.com/{cat}/{slug}/">
-<link rel="alternate" type="application/rss+xml" title="맑은소프트 블로그 RSS" href="https://newblog.malgnsoft.com/rss.xml">
-<meta property="og:type" content="article"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="https://newblog.malgnsoft.com/{cat}/{slug}/"><meta property="og:site_name" content="맑은소프트 블로그"><meta property="og:image" content="{ogimg}"><meta property="og:image:width" content="{ogw}"><meta property="og:image:height" content="{ogh}"><meta property="og:image:alt" content="{title}"><meta property="article:published_time" content="{date}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{ogimg}">
+<link rel="canonical" href="https://contents.malgnsoft.com/{cat}/{slug}/">
+<link rel="alternate" type="application/rss+xml" title="맑은소프트 블로그 RSS" href="https://contents.malgnsoft.com/rss.xml">
+<meta property="og:type" content="article"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="https://contents.malgnsoft.com/{cat}/{slug}/"><meta property="og:site_name" content="맑은소프트 블로그"><meta property="og:image" content="{ogimg}"><meta property="og:image:width" content="{ogw}"><meta property="og:image:height" content="{ogh}"><meta property="og:image:alt" content="{title}"><meta property="article:published_time" content="{date}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{ogimg}">
 {jsonld}
 <style>{css}{extra}</style></head><body>
 <div class="progress" id="progress"></div>
@@ -436,8 +436,8 @@ home_prefix=('<!doctype html><html lang="ko"><head><meta charset="utf-8">'
  '<meta name="viewport" content="width=device-width,initial-scale=1">'
  '<meta name="description" content="교육을 운영하는 사람을 위한 LMS 실전 지식. 기업교육·HRD 담당자를 위한 이러닝·자격검정·에듀테크 인사이트.">'
  '<meta property="og:type" content="website"><meta property="og:title" content="맑은소프트 블로그"><meta property="og:url" content="'+SITE+'/"><meta property="og:image" content="https://www.malgnsoft.com/img/og_logo.gif">'
- '<link rel="canonical" href="https://newblog.malgnsoft.com/">'
- '<link rel="alternate" type="application/rss+xml" title="맑은소프트 블로그 RSS" href="https://newblog.malgnsoft.com/rss.xml">'+HOME_LD)
+ '<link rel="canonical" href="https://contents.malgnsoft.com/">'
+ '<link rel="alternate" type="application/rss+xml" title="맑은소프트 블로그 RSS" href="https://contents.malgnsoft.com/rss.xml">'+HOME_LD)
 home=head+featured_html+'\n\n  <div class="grid">\n'+cards+'\n  </div>\n'+tail
 home=home.replace('</style>',HOME_EXTRA+'</style></head><body>',1)
 home=home.replace('__NAV__',navhtml('home'),1)
@@ -830,7 +830,7 @@ print("posts.json 매니페스트:",len(_manifest_posts),"posts(비게시·예�
 #  · 카탈로그(_data/topics.json)는 WEB-INF 아래로 넣는다 — 브라우저가 직접 못 읽는다.
 #    콘솔이 비번을 확인한 /api/stats?topics=1 로만 받아 그린다(HTML 에 굽지 않는다).
 #  · WEB-INF copytree '이후'에 써야 덮이지 않는다(posts.json 과 같은 이유).
-#  · 삭제 기록은 여기 없다. 서버의 /home/newblog/data/topics-deleted.json 에 쌓인다 —
+#  · 삭제 기록은 여기 없다. 서버의 /home/contents/data/topics-deleted.json 에 쌓인다 —
 #    웹루트 밖이라 update.jsp 의 `git reset --hard` 가 건드리지 않는다(= 영구 저장).
 import hashlib as _hl
 _tsrc=BASE+"/_data/topics.json"
