@@ -8,7 +8,7 @@
 ## 다음 게이트 (순서대로)
 1. 마스터: 블로그 이름 확정(지금은 "맑은소프트 블로그" 그대로)
 2. 마스터: 공개할 글 묶음 확정(지금 1편 + 97편 draft). 내부 링크가 이어지는 묶음 단위로 고른다
-3. GitHub 공개 저장소 생성·push(첫 Actions 실행으로 `deploy` 브랜치 생성) — 외부 발신이라 마스터 승인 후
+3. ~~GitHub 공개 저장소 생성·push~~ ✅ 2026-12-23 완료 — https://github.com/tantan-max/contents-blog , 첫 Actions 성공·`deploy` 브랜치 생성 확인
 4. DNS A 레코드 추가(hostit.co.kr) → 서버 담당자 설치 요청 (`docs/서버담당자-요청-가이드-gamma.md`)
 5. 설치 확인 → 저장소 Secret `BLOG_ADMIN_PW` 등록 → 글쓰기 토큰 전달
 6. 개통일: 새 블로그 Search Console 등록·사이트맵 제출 + 기존 블로그에 googlebot noindex 적용
