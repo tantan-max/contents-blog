@@ -30,7 +30,7 @@
 3. ~~GitHub 공개 저장소 생성·push~~ ✅ 2026-12-23 완료 — https://github.com/tantan-max/contents-blog , 첫 Actions 성공·`deploy` 브랜치 생성 확인
 4. DNS A 레코드 추가(hostit.co.kr) → 서버 담당자 설치 요청 (`docs/서버담당자-요청-가이드-gamma.md`)
 5. ~~Secret 등록~~ ✅ · 글쓰기 토큰은 쓰지 않음(마스터 결정)
-6. 새 블로그 Search Console 등록·사이트맵 제출(기존 블로그 noindex는 12-23 적용 완료)
+6. ~~Search Console 등록~~ ✅ 12-23 도메인 속성 `sc-domain:contents.malgnsoft.com`(DNS 인증), tantan@ 전체 권한, 사이트맵 제출·읽기 성공(4 URL, 오류 0). 12-23 15:40 첫 점검: 4개 모두 미색인(발견됨 2·미인지 2) → 12-30·01-06·01-20 `python -I gsc.py inspect` 재점검
 7. 기존 블로그 noindex 반영 확인 후 기존 Search Console 속성 삭제
 
 ## 열린 이슈

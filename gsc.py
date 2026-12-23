@@ -17,6 +17,8 @@ from google.oauth2.credentials import Credentials
 from google.auth.transport.requests import Request, AuthorizedSession
 
 SITE = "https://contents.malgnsoft.com/"
+# Search Console 속성은 DNS 인증으로 만든 도메인 속성이다(2026-12-23). API 의 siteUrl 은 이 값을 쓴다.
+PROPERTY = "sc-domain:contents.malgnsoft.com"
 TOKEN = "C:/Users/tantan/.secrets/gsc-malgnblog-token.json"
 API = "https://searchconsole.googleapis.com"
 KST = timezone(timedelta(hours=9))
@@ -31,7 +33,7 @@ def session():
 
 
 def site_path():
-    return urllib.parse.quote(SITE, safe="")
+    return urllib.parse.quote(PROPERTY, safe="")
 
 
 def cmd_sites(s, _):
@@ -74,7 +76,7 @@ def cmd_inspect(s, args):
     tally = {}
     for u in urls:
         r = s.post(f"{API}/v1/urlInspection/index:inspect",
-                   json={"inspectionUrl": u, "siteUrl": SITE, "languageCode": "ko"}).json()
+                   json={"inspectionUrl": u, "siteUrl": PROPERTY, "languageCode": "ko"}).json()
         ir = r.get("inspectionResult", {}).get("indexStatusResult", {})
         state = ir.get("coverageState") or r.get("error", {}).get("message")
         tally[state] = tally.get(state, 0) + 1
