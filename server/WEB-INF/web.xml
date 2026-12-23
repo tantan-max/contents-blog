@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  맑은소프트 블로그 — Resin 웹앱 설정
+  웹루트(/home/newblog/public_html)의 WEB-INF로 배포된다.
+
+  사이트 본문은 전부 정적 HTML이고, Resin이 맡는 것은 아래 3개뿐이다.
+    POST /api/track  → 조회수 +1 (본문 없음, 204)
+    GET  /api/stats  → 관리자 대시보드(/gamma/)용 집계 JSON (비밀번호 필요)
+                       ?posts=1  글 메타 매니페스트(/gamma2)
+                       ?topics=1 글감 보드(/new) 목록 · ?topics=del|undel 삭제·복구(POST)
+    POST /api/update → 대시보드 "프로그램 갱신" 버튼. gitDir에서 git pull 실행 (비밀번호 필요)
+
+  JSP 실물은 WEB-INF 아래 있어 직접 URL로 노출되지 않는다(서블릿 매핑으로만 접근).
+-->
+<web-app xmlns="http://java.sun.com/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://java.sun.com/xml/ns/javaee
+                             http://java.sun.com/xml/ns/javaee/web-app_3_0.xsd"
+         version="3.0">
+
+  <display-name>malgnblog</display-name>
+
+  <!-- deploy-rev: 2026-12-09a
+       이 값을 바꾸면 web.xml 내용이 달라져 git reset 시 mtime이 갱신되고,
+       Resin(redeploy-mode automatic)이 웹앱을 리로드해 변경된 JSP를 재컴파일한다.
+       JSP만 수정한 배포가 서버에 반영되지 않을 때(구 컴파일본 서빙) 이 값을 올린다. -->
+  <context-param>
+    <param-name>deployRev</param-name>
+    <param-value>2026-12-09a</param-value>
+  </context-param>
+
+  <!-- 집계 파일을 둘 디렉터리. 웹루트 밖이어야 한다(외부 노출·git reset 영향 차단).
+       Resin 실행 계정에 쓰기 권한이 있어야 한다. -->
+  <context-param>
+    <param-name>statsDir</param-name>
+    <param-value>/home/newblog/data</param-value>
+  </context-param>
+
+  <!-- 관리자 대시보드 비밀번호. statsDir/admin.pw 파일이 있으면 그 내용이 우선한다. -->
+  <context-param>
+    <param-name>adminPassword</param-name>
+    <param-value>gamma</param-value>
+  </context-param>
+
+  <!-- /api/update("프로그램 갱신" 버튼) 관련 설정 -->
+  <!-- git pull 을 실행할 디렉터리 = git 루트. 웹루트(public_html)가 아니라 그 상위다. -->
+  <context-param>
+    <param-name>gitDir</param-name>
+    <param-value>/home/newblog</param-value>
+  </context-param>
+  <!-- git 실행 파일. PATH에 없으면 절대경로로 바꾼다(예: /usr/bin/git). -->
+  <context-param>
+    <param-name>gitBin</param-name>
+    <param-value>git</param-value>
+  </context-param>
+  <!-- 당겨올 브랜치 / git이 멈출 때를 대비한 타임아웃(초). -->
+  <context-param>
+    <param-name>gitBranch</param-name>
+    <param-value>deploy</param-value>
+  </context-param>
+  <context-param>
+    <param-name>gitTimeoutSec</param-name>
+    <param-value>60</param-value>
+  </context-param>
+  <!-- 갱신 기능 전체 스위치. 잠그려면 false 로. -->
+  <context-param>
+    <param-name>updateEnabled</param-name>
+    <param-value>true</param-value>
+  </context-param>
+  <!-- 공개 갱신 페이지(/refresh) 허용 스위치.
+       true 면 /api/update 가 비밀번호 없이도 실행된다 — 관리자 로그인이 막혔을 때도
+       사이트 반영을 되살릴 수 있게 하려는 것이다(2026-08-12 장애 후 신설).
+       실행 명령은 고정(git fetch/reset)이라 열려 있어도 하는 일은 "최신본 받기" 하나뿐이다.
+       잠그려면 false 로 — 그러면 관리자 콘솔의 갱신 버튼만 남는다. -->
+  <context-param>
+    <param-name>refreshOpen</param-name>
+    <param-value>true</param-value>
+  </context-param>
+
+  <servlet>
+    <servlet-name>track</servlet-name>
+    <jsp-file>/WEB-INF/jsp/track.jsp</jsp-file>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>track</servlet-name>
+    <url-pattern>/api/track</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>stats</servlet-name>
+    <jsp-file>/WEB-INF/jsp/stats.jsp</jsp-file>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>stats</servlet-name>
+    <url-pattern>/api/stats</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>update</servlet-name>
+    <jsp-file>/WEB-INF/jsp/update.jsp</jsp-file>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>update</servlet-name>
+    <url-pattern>/api/update</url-pattern>
+  </servlet-mapping>
+
+  <!-- 새 관리자 콘솔(/gamma2)용 글 메타 매니페스트. 비밀번호 확인 후 /WEB-INF/posts.json 서빙. -->
+  <servlet>
+    <servlet-name>posts</servlet-name>
+    <jsp-file>/WEB-INF/jsp/posts.jsp</jsp-file>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>posts</servlet-name>
+    <url-pattern>/api/posts</url-pattern>
+  </servlet-mapping>
+
+  <welcome-file-list>
+    <welcome-file>index.html</welcome-file>
+    <welcome-file>index.jsp</welcome-file>
+  </welcome-file-list>
+
+  <session-config>
+    <session-timeout>30</session-timeout>
+  </session-config>
+
+</web-app>

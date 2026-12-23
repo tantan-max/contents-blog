@@ -1,0 +1,19 @@
+# 새 블로그(구글 채널) — STATUS
+갱신: 2026-12-23
+
+## 진행 중
+- 엔진 복제 완료(기존 blog.malgnsoft.com과 같은 빌드·배포·관리자 콘솔). 로컬 빌드 통과, 공개 글 1편
+- 주소·이름·서버 폴더·저장소는 임시값 `newblog` — 확정되면 `python -I tools/set-identity.py ...` 한 번
+
+## 다음 게이트 (순서대로)
+1. 마스터: 주소·블로그 이름 확정 → set-identity 실행
+2. 마스터: 공개할 글 묶음 확정(지금 1편 + 97편 draft). 내부 링크가 이어지는 묶음 단위로 고른다
+3. GitHub 공개 저장소 생성·push(첫 Actions 실행으로 `deploy` 브랜치 생성) — 외부 발신이라 마스터 승인 후
+4. DNS A 레코드 추가(hostit.co.kr) → 서버 담당자 설치 요청 (`docs/서버담당자-요청-가이드-gamma.md`)
+5. 설치 확인 → 저장소 Secret `BLOG_ADMIN_PW` 등록 → 글쓰기 토큰 전달
+6. 개통일: 새 블로그 Search Console 등록·사이트맵 제출 + 기존 블로그에 googlebot noindex 적용
+7. 기존 블로그 noindex 반영 확인 후 기존 Search Console 속성 삭제
+
+## 열린 이슈
+- 관리자 비밀번호 기본값 `gamma` — 설치 때 교체 필수
+- 내부 링크 검사: draft 글끼리의 링크는 공개 묶음 확정 때 정리(현재 공개 1편은 미공개 글 2편을 가리킴)

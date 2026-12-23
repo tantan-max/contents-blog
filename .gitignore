@@ -1,0 +1,32 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.vscode/
+.idea/
+
+# build / deps (미래 Astro 빌드용)
+node_modules/
+dist/
+.astro/
+.cache/
+
+# temp
+*.tmp
+_scratch/
+
+# 빌드 생성물(build.py로 재생성)
+_deploy/public/
+_deploy/site.zip
+_deploy/resp.json
+_deploy/published-count.txt
+temp/
+.netlify/
+
+# Python 바이트코드
+__pycache__/
+*.pyc
+
+# 크래시 덤프
+*.stackdump
