@@ -51,9 +51,11 @@
 - **JSP 를 고쳤으면 `web.xml` 의 `deployRev` 를 반드시 올린다** — 안 올리면 서버가 구 컴파일본을 계속 쓴다
 
 ## 단일 출처(SSOT) — 충돌 시 이게 최우선
-- **사실·수치** = `_facts.md` (모든 글의 팩트 SSOT)
-- **제품 기능·사양 인용** = `_product-lms.md`(맑은이러닝 LMS) · `_product-wecandeo.md`(위캔디오). 이 둘 밖의 제품 스펙 서술 금지
-- **집필 기준** = `_writing-guide.md` 10원칙 + **「반복 뼈대·AI 문체 방지 규칙」 D 체크리스트**를 통과해야 발행 후보. 글을 쓰거나 위임·검수하기 전에 반드시 연다(위임 시 전체 경로 `C:\job\project\newblog\_writing-guide.md`를 브리프 첫 줄에 적는다). 톤 = `C:\job\project\malgnblog\04_홍보_톤앤매너.md`(기존 블로그 것을 참조)
+- **두 블로그가 같은 기준 파일을 쓴다.** 아래 파일의 정본은 모두 `C:\job\project\malgnblog\` 에 있다(새 블로그에 사본을 두지 않는다 — 2026-12-23, 사본이 어긋나는 것을 막으려고).
+- **구글 스팸 방지 규칙** = `C:\Users\tantan\.claude\knowledge\blog\google-spam-guard.md` (마스터 확정 2026-12-23)
+- **사실·수치** = `C:\job\project\malgnblog\_facts.md` (모든 글의 팩트 SSOT)
+- **제품 기능·사양 인용** = `C:\job\project\malgnblog\_product-lms.md`(맑은이러닝 LMS) · `C:\job\project\malgnblog\_product-wecandeo.md`(위캔디오). 이 둘 밖의 제품 스펙 서술 금지
+- **집필 기준** = `C:\job\project\malgnblog\_writing-guide.md` 10원칙 + **「반복 뼈대·AI 문체 방지 규칙」 D 체크리스트**를 통과해야 발행 후보. 글을 쓰거나 위임·검수하기 전에 반드시 연다(위임 시 전체 경로 `C:\job\project\newblog\_writing-guide.md`를 브리프 첫 줄에 적는다). 톤 = `C:\job\project\malgnblog\04_홍보_톤앤매너.md`(기존 블로그 것을 참조)
 
 ## 콘텐츠 규칙
 - 배합: 정보(TOFU) 50 / 실무(MOFU) 35 / 제품·홍보(BOFU) 15
