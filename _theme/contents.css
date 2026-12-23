@@ -1,0 +1,160 @@
+/* contents.malgnsoft.com 테마 — 기존 블로그(blog.malgnsoft.com)와 구분되는 시각 언어.
+   build.py 가 모든 공개 페이지의 <style> 맨 끝에 덧붙인다(기존 규칙 위에 덮어쓰는 층).
+   방향: 종이색 바탕 + 먹색 글자 + 짙은 초록 포인트. 그림자·둥근 카드 대신 선(rule)과 여백으로 나눈다. */
+
+:root,:root[data-theme="light"]{
+  --bg:#F6F4EE; --surface:#FFFFFF; --surface-2:#EEEBE3; --raise:#FFFFFF;
+  --text:#17191E; --muted:#555961; --faint:#888B91;
+  --border:#E2DED3; --border-strong:#C9C3B5;
+  --accent:#0D6A4F; --accent-ink:#09503B; --accent-soft:#E2EFE8;
+  --sky:#EEEBE3; --sky-2:#F6F4EE;
+  --figure-bg:#FFFFFF; --figure-border:#E2DED3;
+  --shadow:none; --shadow-hover:none;
+  --ink:#17191E; --paper:#F6F4EE;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#121412; --surface:#191C1A; --surface-2:#1F2320; --raise:#191C1A;
+    --text:#ECEAE3; --muted:#A9ACA6; --faint:#7C807A;
+    --border:#2A2E2B; --border-strong:#3A3F3B;
+    --accent:#5BC29A; --accent-ink:#A6E3C9; --accent-soft:#163027;
+    --sky:#1F2320; --sky-2:#121412; --figure-bg:#F3F2EC; --figure-border:#3A3F3B;
+    --ink:#ECEAE3; --paper:#121412;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121412; --surface:#191C1A; --surface-2:#1F2320; --raise:#191C1A;
+  --text:#ECEAE3; --muted:#A9ACA6; --faint:#7C807A;
+  --border:#2A2E2B; --border-strong:#3A3F3B;
+  --accent:#5BC29A; --accent-ink:#A6E3C9; --accent-soft:#163027;
+  --sky:#1F2320; --sky-2:#121412; --figure-bg:#F3F2EC; --figure-border:#3A3F3B;
+  --ink:#ECEAE3; --paper:#121412;
+}
+
+body{background:var(--bg)}
+.wrap{max-width:1200px}
+
+/* ── 머리글: 로고 옆에 CONTENTS 워드마크, 먹색 테두리 버튼 ── */
+header.site{background:color-mix(in srgb,var(--bg) 92%,transparent);border-bottom:1px solid var(--text)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand::after{content:"CONTENTS";font-size:12px;font-weight:800;letter-spacing:.22em;color:var(--text);
+  padding-left:12px;border-left:1px solid var(--border-strong);line-height:18px}
+nav.main a.active{color:var(--text);border-bottom-color:var(--accent)}
+.cta-btn,:root[data-theme="light"] .cta-btn,:root[data-theme="dark"] .cta-btn{background:transparent;color:var(--text);
+  border:1.5px solid var(--text);border-radius:999px;padding:8px 18px;transition:background .15s,color .15s}
+.cta-btn:hover{background:var(--text);color:var(--bg)!important}
+@media (prefers-color-scheme:dark){.cta-btn{color:var(--text)}}
+
+/* ── 홈 첫 화면: 가운데 정렬 하늘색 띠 → 왼쪽 정렬 마스트헤드 ── */
+.hero-band{background:none!important;border:0;padding:64px 0 36px;text-align:left}
+.hero-band .wrap{text-align:left;border-bottom:2px solid var(--text);padding-bottom:28px}
+.hero-band .wrap::before{content:"MALGNSOFT CONTENTS — 교육 운영 실무 아카이브";display:block;font-size:12px;font-weight:800;
+  letter-spacing:.14em;color:var(--accent);margin-bottom:18px}
+.hero-band h1{font-size:clamp(34px,5.6vw,60px)!important;line-height:1.08!important;letter-spacing:-.045em!important;
+  font-weight:850;margin:0 0 14px!important;text-align:left;color:var(--text)}
+.hero-band p{font-size:17px;color:var(--muted);margin:0;text-align:left;max-width:60ch}
+
+.filters{padding:20px 0 4px}
+.filters .wrap{justify-content:flex-start!important}
+.fchip{border-radius:4px;background:transparent;font-weight:700;font-size:13px;padding:7px 13px}
+.fchip.on,:root[data-theme="light"] .fchip.on,:root[data-theme="dark"] .fchip.on{background:var(--text);border-color:var(--text);color:var(--bg)}
+
+.home-shell{display:block!important}
+main.home-main{padding-top:36px}
+
+/* ── 헤드라인 글: 카드 대신 지면 기사처럼 ── */
+.featured{grid-template-columns:1.35fr 1fr!important;gap:44px;background:transparent;border:0;border-radius:0;
+  box-shadow:none;overflow:visible;margin-bottom:56px;padding-bottom:48px;border-bottom:1px solid var(--border-strong)}
+.featured .cover{border-radius:4px;overflow:hidden;min-height:360px}
+.featured .cover .scrim,.featured .cover .ctitle{display:none}
+.featured .body{padding:4px 0!important;gap:16px}
+.featured .body h2{font-size:clamp(26px,3vw,36px)!important;line-height:1.22;letter-spacing:-.035em;font-weight:850}
+.featured .body p{font-size:16px;line-height:1.7}
+.flag{color:var(--accent);letter-spacing:.14em}
+.flag::before{background:var(--accent);width:22px}
+
+/* ── 글 목록 카드: 윗선 + 평면 ── */
+.grid{gap:44px 36px!important}
+.card,.card:hover{background:transparent;border:0;border-top:2px solid var(--text);border-radius:0;box-shadow:none;transform:none}
+.card .cover{margin-top:16px;border-radius:4px}
+.card .cover .scrim{display:none}
+.card .body{padding:16px 0 0}
+.card h3{font-size:19px;font-weight:800;letter-spacing:-.025em;line-height:1.38}
+.card:hover h3 a.clink{color:var(--text);text-decoration:underline;text-decoration-color:var(--accent);
+  text-decoration-thickness:2px;text-underline-offset:4px}
+.featured:hover h2 a.clink{color:var(--text);text-decoration:underline;text-decoration-color:var(--accent);
+  text-decoration-thickness:3px;text-underline-offset:6px}
+.cover .cat{border-radius:3px;background:var(--text);color:var(--bg);font-weight:700;letter-spacing:.02em}
+.avatar{background:var(--surface-2)}
+
+/* ── 본문: 오른쪽 목차, 읽기 폭 고정 ── */
+.article-shell{grid-template-columns:minmax(0,1fr) 220px!important;gap:72px!important;padding-top:48px}
+.doc{max-width:760px}
+aside.toc{position:sticky;top:96px;align-self:start;border-top:2px solid var(--text);padding-top:14px}
+aside.toc .lbl{padding-left:0;color:var(--text);letter-spacing:.12em;font-weight:800}
+aside.toc ul{border-left:0;counter-reset:t;gap:2px}
+aside.toc li{counter-increment:t}
+aside.toc a{border-left:0;margin-left:0;padding:7px 0;display:flex;gap:10px}
+aside.toc a::before{content:counter(t,decimal-leading-zero);font-size:11.5px;font-weight:800;color:var(--faint);
+  font-variant-numeric:tabular-nums;padding-top:2px}
+aside.toc a.on{color:var(--text)}
+aside.toc a.on::before{color:var(--accent)}
+aside.toc:has(ul:empty){display:none}
+
+.breadcrumb{font-size:12.5px}
+.cat-chip,:root[data-theme="dark"] .cat-chip{background:transparent;color:var(--accent);padding:0;border-radius:0;
+  font-size:12.5px;font-weight:800;letter-spacing:.08em}
+.cat-chip::before{content:"";display:inline-block;width:22px;height:2px;background:var(--accent);vertical-align:middle;margin-right:9px}
+h1.title{font-size:clamp(30px,4.2vw,46px);line-height:1.18;letter-spacing:-.04em;font-weight:850}
+.dek{font-size:19px;color:var(--muted);border-left:3px solid var(--accent);padding-left:16px}
+.byline{border-bottom:1px solid var(--text)}
+.byline .avatar{background:var(--surface-2)}
+.hero-img img{border-radius:4px;box-shadow:none}
+
+.doc article{counter-reset:h}
+.doc article>h2{counter-increment:h;border-top:1px solid var(--border-strong);padding-top:30px;margin-top:52px}
+.doc article>h2::before{content:counter(h,decimal-leading-zero);display:block;font-size:13px;font-weight:800;
+  color:var(--accent);letter-spacing:.08em;margin-bottom:8px}
+.doc a[href]{color:var(--accent-ink);border-bottom:1.5px solid color-mix(in srgb,var(--accent) 45%,transparent)}
+.doc ul li::before{border-radius:50%;width:6px;height:6px;transform:none;top:.7em}
+
+.twrap{border:0;border-radius:0;border-top:2px solid var(--text);border-bottom:1px solid var(--text)}
+thead th{background:transparent;border-bottom:1px solid var(--text)}
+.figbox{border-radius:4px}
+.cta{background:var(--surface-2);border:0;border-left:4px solid var(--accent);border-radius:0}
+.faq{border-top:2px solid var(--text)}
+.nc-img{border-radius:6px;box-shadow:none;border:1px solid var(--border)}
+.recentlist h2{border-bottom:2px solid var(--text)}
+.recentlist .rl-cat{background:transparent;color:var(--accent);border:1px solid var(--accent);border-radius:3px}
+.doc figure img,.doc article img{border-radius:4px}
+
+/* ── 바닥글: 먹색 띠 ── */
+footer.site{background:var(--ink);border-top:0;margin-top:72px}
+footer.site .wrap{color:color-mix(in srgb,var(--paper) 70%,transparent);padding:34px 32px;letter-spacing:.04em}
+
+.alllist ul{border-top:2px solid var(--text)}
+.pager a,.pager span{border-radius:4px}
+.pager .cur{background:var(--text);border-color:var(--text);color:var(--bg)}
+
+@media (max-width:1000px){
+  .article-shell{grid-template-columns:1fr!important;gap:0!important}
+  aside.toc{display:none}
+  .featured{grid-template-columns:1fr!important;gap:22px}
+  .featured .cover{min-height:220px}
+}
+@media (max-width:560px){
+  .brand::after{display:none}
+  .hero-band{padding:40px 0 24px}
+  .card,.card:hover{border-top:0;border-bottom:1px solid var(--border)}
+  .card .cover{margin-top:0}
+}
+
+/* ── 다듬기 ── */
+/* 제목이 단어 중간에서 끊기지 않게(예: "직/원") */
+h1,h2,h3,.featured .body p,.card .excerpt,.dek,aside.toc a{word-break:keep-all;overflow-wrap:anywhere}
+/* 마스트헤드 아래 굵은 선을 본문 폭에 맞춘다(.wrap 테두리는 좌우 여백까지 번진다) */
+.hero-band .wrap{border-bottom:0;padding-bottom:0}
+.hero-band .wrap::after{content:"";display:block;height:2px;background:var(--text);margin-top:28px}
+/* 헤드라인 글의 저자·날짜 사이 간격(원래 템플릿 누락) */
+.featured .meta{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--faint)}
+.featured .meta .who{color:var(--muted);font-weight:600}

@@ -87,6 +87,8 @@ MOBILE_NAV_CSS=('.navtoggle{display:none;align-items:center;justify-content:cent
 NAV_FIT_CSS=('@media (min-width:1001px) and (max-width:1240px){'
  'nav.main{gap:13px;font-size:13.5px}header.site .wrap{gap:16px}}')
 
+# 새 블로그 테마(_theme/contents.css) — 모든 공개 페이지 <style> 맨 끝에 붙여 기존 규칙을 덮는다.
+THEME_CSS=open(BASE+'/_theme/contents.css',encoding='utf-8').read()
 EXTRA_CSS=('.wrap{max-width:1320px}'
  '.article-shell{grid-template-columns:176px minmax(0,1fr) 176px;gap:44px}'
  '.doc{min-width:0;overflow:hidden}'
@@ -114,7 +116,7 @@ EXTRA_CSS=('.wrap{max-width:1320px}'
  '.recentlist .rl-date{flex:none;font-size:12.5px;color:var(--faint);font-variant-numeric:tabular-nums}'
  '@media (max-width:560px){.recentlist .rl-cat{display:none}.recentlist .rl-title{white-space:normal}}'
  '@media (max-width:1000px){.article-shell{grid-template-columns:1fr}aside.rail,.rail-left{display:none}}'
- +MOBILE_NAV_CSS+NAV_FIT_CSS)
+ +MOBILE_NAV_CSS+NAV_FIT_CSS+THEME_CSS)
 
 # 정의 순서 = 상단 메뉴 순서(홈·전체보기 다음). 순서를 바꾸려면 이 dict의 순서만 바꾼다.
 CATL={'news':'맑은소프트 소식','lms':'LMS·이러닝','hrd':'기업교육·HRD','certification':'자격검정','video':'동영상·콘텐츠','edutech':'에듀테크·AI'}
@@ -292,7 +294,6 @@ PAGE='''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="v
 <a href="https://www.malgnsoft.com/cloud/inquiry.jsp#stickyMenu" target="_blank" rel="noopener" class="cta-btn">도입 문의</a>
 </div></header>
 <div class="wrap article-shell">
-<aside class="rail-left">{banl}</aside>
 <main class="doc">
 <nav class="breadcrumb"><a href="/">홈</a><span class="sep">›</span><a href="/{cat}/">{catlabel}</a><span class="sep">›</span><span>{title}</span></nav>
 <span class="cat-chip">{catlabel}</span>
@@ -303,7 +304,7 @@ PAGE='''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="v
 <article>{body}</article>
 {namecard}
 {recentlist}
-</main>{banr}</div>
+</main><aside class="toc" aria-label="목차"><p class="lbl">이 글의 순서</p><ul>{toc}</ul></aside></div>
 {FOOTER}
 {fab}
 {script}
@@ -386,7 +387,7 @@ HOME_EXTRA=('.wrap{max-width:1320px}'
  '.card .excerpt{display:none}'
  '.card .meta{padding-top:6px;font-size:11.5px}'
  '}'
- +MOBILE_NAV_CSS+NAV_FIT_CSS)
+ +MOBILE_NAV_CSS+NAV_FIT_CSS+THEME_CSS)
 ALL_LIST_CSS=('.alllist{margin:8px 0}'
  '.alllist ul{list-style:none;margin:0;padding:0;border-top:2px solid var(--border-strong)}'
  '.alllist li{border-bottom:1px solid var(--border)}'
@@ -401,8 +402,9 @@ ALL_LIST_CSS=('.alllist{margin:8px 0}'
  '.pager .cur{background:var(--accent);color:#fff;border-color:var(--accent)}'
  '.pager .disabled{opacity:.4;pointer-events:none}'
  '@media(max-width:560px){.alllist .al-author{display:none}.alllist .al-date{min-width:74px}.alllist a{gap:10px}}')
-head=head.replace('<main class="wrap">','<div class="wrap home-shell"><aside class="rail-left">'+BAN_LEFT+'</aside><main class="home-main">',1)
-tail=tail.replace('</main>','</main>'+BAN_RIGHT+'</div>',1)
+# 좌우 배너는 새 블로그에서 뺐다(2026-12-23 마스터 지시). 되살리려면 BAN_LEFT·BAN_RIGHT 를 다시 끼운다.
+head=head.replace('<main class="wrap">','<div class="wrap home-shell"><main class="home-main">',1)
+tail=tail.replace('</main>','</main></div>',1)
 def excerpt(s,n=88):
     s=s.strip(); return s if len(s)<=n else s[:n].rsplit(' ',1)[0]+'…'
 feat=sorted(arts,key=lambda x:x.get('date',''),reverse=True)[0]  # 최신글 자동 헤드라인
