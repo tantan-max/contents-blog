@@ -48,7 +48,7 @@ DNS가 없으면 SSL 인증서를 발급받을 수 없습니다.
 
 ## 3. 1차 요청 — 설치 (복사해서 보내세요)
 
-**첨부 파일 3개** (전부 `C:\job\project\contents-blog\deploy\` 안에 있습니다)
+**첨부 파일 3개** (전부 `C:\job\project\newblog\deploy\` 안에 있습니다)
 - `서버담당자-설치가이드.md` — 절차 문서
 - `apache-blog.conf` — Apache 설정
 - `resin-blog.xml` — Resin 설정

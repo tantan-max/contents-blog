@@ -24,17 +24,17 @@
 - 2026-12-23 기존 블로그는 구글에서만 빼고 다른 채널(네이버·다음)에는 남긴다 — 왜: 마스터 지시("노출 채널만 다르게") / 방법: 기존 블로그에 `<meta name="googlebot" content="noindex">`. robots.txt 차단은 쓰지 않는다(noindex를 못 읽어 주소만 남는다)
 - 2026-12-23 Search Console의 기존 속성은 noindex가 반영된 걸 확인한 뒤에 지운다 — 왜: 속성 삭제만으로는 구글에서 빠지지 않는다
 - 2026-12-23 원고 98편을 전부 복사하되 1편만 공개 — 왜: 그대로 옮기면 기존 블로그와 같은 이유로 색인이 안 될 가능성이 크다. 글끼리 내부 링크가 촘촘해서 1편을 공개하면 연결된 글이 줄줄이 필요해진다 → 공개 묶음은 마스터가 확정
-- 2026-12-23 주소 `contents.malgnsoft.com` 확정 → set-identity로 일괄 변경(162곳). 폴더 이름도 `C:\job\project\contents-blog` 로 바꿈
+- 2026-12-23 주소 `contents.malgnsoft.com` 확정 → set-identity로 일괄 변경(162곳). 로컬 폴더 이름은 `C:\job\project\newblog` 그대로(사용 중이라 이름 변경 실패, 기능 영향 없음)
 
 ## 4. 산출물 지도
 
-- `C:\job\project\contents-blog\STATUS.md` — 진행 현황(단일 출처)
-- `C:\job\project\contents-blog\CLAUDE.md` — 빌드·배포·콘텐츠 규칙
-- `C:\job\project\contents-blog\docs\서버담당자-요청-가이드-gamma.md` — 마스터용: 서버 담당자에게 무엇을 어떻게 말할지
-- `C:\job\project\contents-blog\deploy\서버담당자-설치가이드.md` — 서버 담당자에게 전달하는 기술 문서
-- `C:\job\project\contents-blog\deploy\apache-blog.conf` · `C:\job\project\contents-blog\deploy\resin-blog.xml` — 함께 전달하는 설정 파일
-- `C:\job\project\contents-blog\tools\set-identity.py` — 주소·폴더·저장소 확정 시 일괄 변경
-- 집필 기준은 기존 블로그 것을 복사해 둠: `C:\job\project\contents-blog\_writing-guide.md` · `_facts.md` · `_product-lms.md` · `_product-wecandeo.md`
+- `C:\job\project\newblog\STATUS.md` — 진행 현황(단일 출처)
+- `C:\job\project\newblog\CLAUDE.md` — 빌드·배포·콘텐츠 규칙
+- `C:\job\project\newblog\docs\서버담당자-요청-가이드-gamma.md` — 마스터용: 서버 담당자에게 무엇을 어떻게 말할지
+- `C:\job\project\newblog\deploy\서버담당자-설치가이드.md` — 서버 담당자에게 전달하는 기술 문서
+- `C:\job\project\newblog\deploy\apache-blog.conf` · `C:\job\project\newblog\deploy\resin-blog.xml` — 함께 전달하는 설정 파일
+- `C:\job\project\newblog\tools\set-identity.py` — 주소·폴더·저장소 확정 시 일괄 변경
+- 집필 기준은 기존 블로그 것을 복사해 둠: `C:\job\project\newblog\_writing-guide.md` · `_facts.md` · `_product-lms.md` · `_product-wecandeo.md`
 
 ## 5. 금지·주의
 
