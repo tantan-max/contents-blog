@@ -52,7 +52,7 @@ a{color:var(--accent);text-decoration:none}
 <div class="panel"><h2>게시물 조회수 순위</h2><table><thead><tr><th></th><th>제목</th><th style="text-align:right">조회수</th></tr></thead><tbody id="rank"></tbody></table></div>
 </div></div>
 <script>
-var TMAP={"/": "블로그 홈", "/hrd/": "기업교육·HRD (카테고리)", "/hrd/training-subsidy-below-80-percent-progress/": "진도율 80%를 못 채운 직원, 훈련비 지원은 0원일까?"},NPOSTS=1;
+var TMAP={"/": "블로그 홈"},NPOSTS=0;
 function $(id){return document.getElementById(id)}
 function fmt(n){return (n||0).toLocaleString('ko-KR')}
 function esc(s){return (s+'').replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
