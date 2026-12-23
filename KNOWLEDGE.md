@@ -26,6 +26,9 @@
 - 2026-12-23 원고 98편을 전부 복사하되 1편만 공개 — 왜: 그대로 옮기면 기존 블로그와 같은 이유로 색인이 안 될 가능성이 크다. 글끼리 내부 링크가 촘촘해서 1편을 공개하면 연결된 글이 줄줄이 필요해진다 → 공개 묶음은 마스터가 확정
 - 2026-12-23 주소 `contents.malgnsoft.com` 확정 → set-identity로 일괄 변경(162곳). 로컬 폴더 이름은 `C:\job\project\newblog` 그대로(사용 중이라 이름 변경 실패, 기능 영향 없음)
 
+- 2026-12-23 관리자 비밀번호는 기본값 `gamma` 유지 — 왜: 마스터 판단("털어갈 것 없음") / 감수하는 것: 누구나 통계를 보거나 초기화(reset=1)할 수 있다. 글쓰기 토큰이 없어 원고는 못 건드린다 / 되돌리려면: 서버 `/home/contents/data/admin.pw` + Secret 동시 변경
+- 2026-12-23 관리자 콘솔 글쓰기 미사용 → GitHub 토큰 미설치
+
 ## 4. 산출물 지도
 
 - `C:\job\project\newblog\STATUS.md` — 진행 현황(단일 출처)
@@ -39,6 +42,6 @@
 ## 5. 금지·주의
 
 - 기존 블로그(`C:\job\project\malgnblog`)의 서버 폴더 `/home/blog`, cron `/etc/cron.d/malgnblog`, 로그 `blog.*.log` 와 이름이 겹치면 안 된다
-- 비밀번호 기본값 `gamma` 는 공개 저장소에 적혀 있다 — 설치 때 반드시 `/home/contents/data/admin.pw` 로 교체
+- 비밀번호는 기본값 `gamma`(마스터 결정). 나중에 글쓰기 토큰을 넣게 되면 그때는 반드시 교체
 - JSP를 고친 배포는 `server/WEB-INF/web.xml` 의 `deployRev` 를 함께 올린다(안 올리면 서버가 옛 컴파일본을 쓴다)
 - `C:\job\project\agent-training\bench\` · `inputs\keys\` 경로는 적지 않는다 (전역 원칙)

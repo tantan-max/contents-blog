@@ -9,7 +9,7 @@
 - ✅ DNS(221.143.42.211, 기존 블로그와 같은 서버)·HTTPS(*.malgnsoft.com 와일드카드)·전 페이지 200·배포본 deploy 브랜치와 바이트 일치
 - ✅ 조회수 수집 204·집계 기록 확인 · WEB-INF 403 · 443 기본 사이트 가로채기 없음 · 기존 블로그 정상
 - ❌ [프로그램 갱신] 실패 — `git: detected dubious ownership in /home/contents` → 서버 담당자 조치 필요(이게 안 되면 새 글이 서버에 안 뜬다)
-- ❌ 관리자 비밀번호가 기본값 `gamma` 그대로 → admin.pw 설정 필요(그 뒤 저장소 Secret `BLOG_ADMIN_PW` 등록)
+- ➖ 관리자 비밀번호는 기본값 `gamma` 유지(마스터 결정 12-23). 저장소 Secret `BLOG_ADMIN_PW`=gamma 등록 완료 → 갱신 문제만 풀리면 자동 반영
 - ❌ http→https 리다이렉트 없음(http도 200으로 같은 페이지) → :80 가상호스트에 리다이렉트 필요
 - ⚠ 와일드카드 인증서 만료 2027-01-06(기존 블로그와 공용) — 갱신 일정 확인
 - 글쓰기 토큰은 마스터 결정으로 두지 않음(콘솔 글쓰기 미사용)
@@ -19,7 +19,7 @@
 2. 마스터: 공개할 글 묶음 확정(지금 1편 + 97편 draft). 내부 링크가 이어지는 묶음 단위로 고른다
 3. ~~GitHub 공개 저장소 생성·push~~ ✅ 2026-12-23 완료 — https://github.com/tantan-max/contents-blog , 첫 Actions 성공·`deploy` 브랜치 생성 확인
 4. DNS A 레코드 추가(hostit.co.kr) → 서버 담당자 설치 요청 (`docs/서버담당자-요청-가이드-gamma.md`)
-5. 설치 확인 → 저장소 Secret `BLOG_ADMIN_PW` 등록 → 글쓰기 토큰 전달
+5. ~~Secret 등록~~ ✅ · 글쓰기 토큰은 쓰지 않음(마스터 결정)
 6. 개통일: 새 블로그 Search Console 등록·사이트맵 제출 + 기존 블로그에 googlebot noindex 적용
 7. 기존 블로그 noindex 반영 확인 후 기존 Search Console 속성 삭제
 
