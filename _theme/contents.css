@@ -164,3 +164,5 @@ h1,h2,h3,.featured .body p,.card .excerpt,.dek,aside.toc a{word-break:keep-all;o
 .empty-home .flag{margin:0 0 18px}
 .empty-home h2{font-size:clamp(24px,3vw,32px);font-weight:850;letter-spacing:-.035em;margin:0 0 12px;line-height:1.25}
 .empty-home p:not(.flag){font-size:16.5px;color:var(--muted);margin:0;line-height:1.7}
+/* 목차 번호가 줄바꿈 때 "0/1"로 세로로 쪼개지지 않게 */
+aside.toc a::before{flex:none;min-width:2.2ch;white-space:nowrap}
