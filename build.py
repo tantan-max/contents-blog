@@ -407,7 +407,7 @@ head=head.replace('<main class="wrap">','<div class="wrap home-shell"><main clas
 tail=tail.replace('</main>','</main></div>',1)
 def excerpt(s,n=88):
     s=s.strip(); return s if len(s)<=n else s[:n].rsplit(' ',1)[0]+'…'
-feat=sorted(arts,key=lambda x:x.get('date',''),reverse=True)[0]  # 최신글 자동 헤드라인
+feat=(sorted(arts,key=lambda x:x.get('date',''),reverse=True) or [None])[0]  # 최신글 자동 헤드라인(글이 없으면 None)
 # 목록 카드의 커버는 data URI 가 아니라 실제 파일(/assets/og/)로 건다. Googlebot 은 HTML 을 앞 2MB(압축 해제 기준)
 # 까지만 읽는데, 인라인하면 글이 쌓일수록 목록이 커져(2026-12-15 /hrd/ 3.5MB) 뒤쪽 글 링크가 잘린다.
 def card_cover(a,extra=''):
@@ -415,13 +415,20 @@ def card_cover(a,extra=''):
     return (f'<div class="cover"><img class="cover-img" loading="lazy" '
             f'src="/assets/og/{_k}.jpg" alt="{H.escape(a["title"])}"><span class="scrim"></span>'
             f'<span class="cat">{CATL[a["category"]]}</span>{extra}</div>')
-_fn,_fr,_fre,_fen,_fem=author_of(feat)
-featured_html=('<article class="featured">'+card_cover(feat,'<span class="ctitle">HEADLINE</span>')+
+if feat is None:
+    # 공개 글이 하나도 없을 때(새 블로그 개통 직후) — 빈 홈 대신 안내 한 줄을 둔다
+    featured_html=('<section class="empty-home"><p class="flag">준비 중</p>'
+                   '<h2>첫 글을 준비하고 있습니다.</h2>'
+                   '<p>교육을 운영하는 분들께 실제로 쓸모 있는 글로 곧 찾아뵙겠습니다.</p></section>')
+    rest=[]
+else:
+  _fn,_fr,_fre,_fen,_fem=author_of(feat)
+  featured_html=('<article class="featured">'+card_cover(feat,'<span class="ctitle">HEADLINE</span>')+
     f'<div class="body"><span class="flag">헤드라인</span><h2><a class="clink" href="/{feat["category"]}/{feat["slug"]}/">{H.escape(feat["title"])}</a></h2>'
     f'<p>{H.escape(excerpt(feat.get("description",""),120))}</p>'
     f'<div class="meta" style="padding-top:6px"><span class="avatar">{_fem}</span><span class="who">{H.escape(_fn)}</span>'
     f'<span class="dot"></span><span class="num">{feat.get("date","").replace("-",".")}</span></div></div></article>')
-rest=[a for a in sorted(arts,key=lambda x:x.get('date',''),reverse=True) if a['slug']!=feat['slug']][:9]
+  rest=[a for a in sorted(arts,key=lambda x:x.get('date',''),reverse=True) if a['slug']!=feat['slug']][:9]
 cards=''
 for a in rest:
     _an,_ar,_are,_aen,_aem=author_of(a)
@@ -848,7 +855,7 @@ if os.path.isfile(_tsrc):
         # 대신 카탈로그를 비워 내보내고, /new 는 "카탈로그가 비었다"를 화면에 그대로 말한다.
         print(f"[경고] _data/topics.json 을 읽지 못했습니다({_te}) — 콘솔 「대기중」이 빈 목록으로 나갑니다")
 else:
-    print("[안내] _data/topics.json 없음 — 콘솔 「대기중」이 빈 목록이 된다(파일이 생기면 다음 빌드에 실린다)")
+    print("[안내] _data/topics.json 없음 - 콘솔 「대기중」이 빈 목록이 된다(파일이 생기면 다음 빌드에 실린다)")
 
 _TKEYS=("id","title","category","funnel","author","priority","status","source","why","blocker")
 _trows=[]; _tseen=set()

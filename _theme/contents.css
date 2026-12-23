@@ -158,3 +158,9 @@ h1,h2,h3,.featured .body p,.card .excerpt,.dek,aside.toc a{word-break:keep-all;o
 /* 헤드라인 글의 저자·날짜 사이 간격(원래 템플릿 누락) */
 .featured .meta{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--faint)}
 .featured .meta .who{color:var(--muted);font-weight:600}
+
+/* ── 공개 글이 없을 때의 홈 안내 ── */
+.empty-home{padding:56px 0 96px;max-width:640px}
+.empty-home .flag{margin:0 0 18px}
+.empty-home h2{font-size:clamp(24px,3vw,32px);font-weight:850;letter-spacing:-.035em;margin:0 0 12px;line-height:1.25}
+.empty-home p:not(.flag){font-size:16.5px;color:var(--muted);margin:0;line-height:1.7}
