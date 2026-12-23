@@ -5,6 +5,12 @@
 - 엔진 복제 완료(기존 blog.malgnsoft.com과 같은 빌드·배포·관리자 콘솔). **글 0편** — 복사해 온 기본 콘텐츠는 12-23 전부 삭제
 - 주소 **contents.malgnsoft.com** 확정·반영(12-23). 서버 폴더 `/home/contents` · 저장소 `tantan-max/contents-blog`
 
+## 첫 글 발행 (2026-12-23)
+- 「1월 조직개편 뒤 LMS 정리, 소속·관리자 권한·수강 그룹을 바꾸는 순서」(lms·MOFU·강이슬) — 두 블로그 동시 발행, 커버=안티그래비티
+- 검수: q1 2회(1차 불가 9건 → 2차 13/16 해소) → 잔여 4문장은 감마가 q1 지적대로 수정(이 수정분은 재검수 없음)
+- 본문에 '운영 사이트에서 확인'으로 남긴 미확인 동작 10건 — 실제 LMS 화면으로 확인되면 문장을 단정형으로 올릴 수 있다
+- 기존 블로그: 전 페이지 googlebot noindex 적용(12-23 라이브 확인)
+
 ## 디자인 (2026-12-23)
 - 새 테마 `_theme/contents.css`(종이색 바탕·먹색·짙은 초록, 선과 여백 중심) 적용, 좌우 배너 제거, 목차 오른쪽 고정
 - 배포 경로 끝까지 실증: push → Actions → 서버 자동 갱신(HTTP 200) → 라이브가 deploy 브랜치와 바이트 일치
@@ -24,7 +30,7 @@
 3. ~~GitHub 공개 저장소 생성·push~~ ✅ 2026-12-23 완료 — https://github.com/tantan-max/contents-blog , 첫 Actions 성공·`deploy` 브랜치 생성 확인
 4. DNS A 레코드 추가(hostit.co.kr) → 서버 담당자 설치 요청 (`docs/서버담당자-요청-가이드-gamma.md`)
 5. ~~Secret 등록~~ ✅ · 글쓰기 토큰은 쓰지 않음(마스터 결정)
-6. 개통일: 새 블로그 Search Console 등록·사이트맵 제출 + 기존 블로그에 googlebot noindex 적용
+6. 새 블로그 Search Console 등록·사이트맵 제출(기존 블로그 noindex는 12-23 적용 완료)
 7. 기존 블로그 noindex 반영 확인 후 기존 Search Console 속성 삭제
 
 ## 열린 이슈
