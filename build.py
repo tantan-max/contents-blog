@@ -143,7 +143,7 @@ def navhtml(active=''):
             'aria-controls="mnav"><span></span><span></span><span></span></button>'
             '<nav class="main" id="mnav">'+''.join(out)+'</nav>'+NAV_JS)
 # 저자는 팀 이름 하나로 통일한다(2026-12-28 마스터 결정). 지어낸 개인 저자·경력은 구글 기준 기만 신호라 쓰지 않는다.
-TEAM_AUTHOR='맑은소프트 교육운영팀'
+TEAM_AUTHOR='맑은소프트'
 AUTHORS={TEAM_AUTHOR:('','','','✍️')}
 def author_of(a):
     n=a.get('author') or TEAM_AUTHOR
