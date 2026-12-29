@@ -52,7 +52,7 @@ a{color:var(--accent);text-decoration:none}
 <div class="panel"><h2>게시물 조회수 순위</h2><table><thead><tr><th></th><th>제목</th><th style="text-align:right">조회수</th></tr></thead><tbody id="rank"></tbody></table></div>
 </div></div>
 <script>
-var TMAP={"/": "블로그 홈", "/lms/": "LMS·이러닝 (카테고리)", "/hrd/": "기업교육·HRD (카테고리)", "/lms/lms-january-reorg-org-role-group-cleanup/": "1월 조직개편 뒤 LMS 정리, 소속·관리자 권한·수강 그룹을 바꾸는 순서", "/hrd/external-instructor-fee-withholding-tax/": "외부 강사료, 3.3%로 뗄까 8.8%로 뗄까 — 사업소득·기타소득 구분과 지급명세서", "/hrd/safety-health-training-online-recognition/": "산업안전보건교육 정기교육, 온라인으로 어디까지 인정되나", "/hrd/legal-training-2027-changes/": "2027년 법정의무교육, 올해 달라지는 것과 연초에 할 일"},NPOSTS=4;
+var TMAP={"/": "블로그 홈", "/lms/": "LMS·이러닝 (카테고리)", "/hrd/": "기업교육·HRD (카테고리)", "/lms/lms-january-reorg-org-role-group-cleanup/": "1월 조직개편 뒤 LMS 정리, 소속·관리자 권한·수강 그룹을 바꾸는 순서", "/hrd/external-instructor-fee-withholding-tax/": "외부 강사료, 3.3%로 뗄까 8.8%로 뗄까 — 사업소득·기타소득 구분과 지급명세서", "/hrd/safety-health-training-online-recognition/": "산업안전보건교육 정기교육, 온라인으로 어디까지 인정되나", "/hrd/legal-training-2027-changes/": "2027년 법정의무교육, 올해 달라지는 것과 연초에 할 일", "/hrd/dispatched-contract-worker-training-duty/": "파견·도급·단시간 근로자 법정교육, 원청과 파견회사 중 누가 시키나"},NPOSTS=5;
 function $(id){return document.getElementById(id)}
 function fmt(n){return (n||0).toLocaleString('ko-KR')}
 function esc(s){return (s+'').replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
