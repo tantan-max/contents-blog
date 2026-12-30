@@ -57,7 +57,7 @@
 | 01-06 07:53 | 중대재해처벌법 교육 기록 (serious-accident-act-training-records) | 안기범 | q1 수정 후 가능(상 5) → b1 수정 → 감마 대조(재검수 없음) |
 | 01-07 07:08 | 민간자격 광고 표시 의무 (private-qualification-advertising-rules) | 강이슬 | q1 수정 후 가능(사고유발 1) → b2 수정 → q1 재검수 발행 가능 → 감마 하 1 반영 |
 - 근거 시트(감마 봉인, law.go.kr 원문): `C:\job\project\malgnblog\_source-new-hire-legal-training.md` · `_source-supervisor-safety-training-16h.md` · `_source-serious-accident-training-records.md` · `_source-private-qualification-advertising.md` / AI 롤플레잉은 b3 작성 `_source-ai-roleplay-training.md`(논문 3편, q1 원문 대조)
-- 커버: 01-03분만 등록. 나머지 4장은 안티그래비티 이미지 생성 한도(429) 소진 → 12-30 15:20경 초기화 후 생성·등록 예정
+- 커버: 5편 모두 안티그래비티 사진 등록(01-03분 12-30 오전, 나머지 4장은 한도 초기화 뒤 12-30 15:30 생성·확인·등록)
 - 빌드 킥: 작업 스케줄러 `BlogPublishKick-0103~0107`(공개 2분·30분 뒤) 추가
 - 01-03(일)·01-04(월)… 주말 포함은 마스터 지정("하루에 하나씩")
 
