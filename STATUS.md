@@ -1,5 +1,5 @@
 # 새 블로그(구글 채널) — STATUS
-갱신: 2026-12-29
+갱신: 2026-12-30
 
 ## 진행 중
 - 엔진 복제 완료(기존 blog.malgnsoft.com과 같은 빌드·배포·관리자 콘솔). **글 0편** — 복사해 온 기본 콘텐츠는 12-23 전부 삭제
@@ -47,6 +47,19 @@
 - 1/1(공휴일)·1/2(토)은 스팸 규칙 '평일 기본'과 다르지만 마스터 지정 일정대로 둠
 - **⚠ GitHub schedule 이 '10분마다'가 아니라 실제로는 6~11시간 간격으로만 돈다(12-28~29 실측)** → 예약 시각 + 15분 안내가 틀릴 수 있다. 그래서 이 PC 작업 스케줄러 `BlogPublishKick-1230/1231/0101/0102`(절전 해제 실행)가 공개 2분·30분 뒤 두 저장소에 `gh workflow run deploy.yml`을 보낸다. 스크립트·로그 `C:\Users\tantan\AppData\Local\blog-publish-kick\`. PC가 꺼져 있으면(절전 아님) 동작하지 않는다
 - 교훈: 여러 날짜 예약은 **원고를 저장소에 `publish_at`과 함께 커밋해야 끝난 것**이다. 임시 폴더에만 있는 원고는 세션이 끊기면 아무도 이어받지 못한다
+
+## 예약 5편 추가 (2026-12-30 등록 — 01/03~01/07 매일 07시대, 두 블로그 동시)
+| 공개(KST) | 글 | 저자(기존 블로그) | 검수 |
+|---|---|---|---|
+| 01-03 07:12 | 신규 입사자 법정교육, 입사 첫 주 (new-hire-legal-training-first-week) | 한다현 | q1 수정 후 가능(사고유발 1) → b4 수정 → q1 재검수 발행 가능 → 감마 하 3 반영 |
+| 01-04 07:41 | AI 롤플레잉 교육 (ai-roleplay-sales-service-training) | 이채영 | q1 수정 후 가능(상 4, 출처 원문 대조) → b3 수정 → 감마 대조(재검수 없음) |
+| 01-05 07:26 | 관리감독자 연 16시간 (supervisor-safety-training-16-hours) | 한다현 | q1 수정 후 가능(상 1) → b4 수정 → 감마 대조(재검수 없음) |
+| 01-06 07:53 | 중대재해처벌법 교육 기록 (serious-accident-act-training-records) | 안기범 | q1 수정 후 가능(상 5) → b1 수정 → 감마 대조(재검수 없음) |
+| 01-07 07:08 | 민간자격 광고 표시 의무 (private-qualification-advertising-rules) | 강이슬 | q1 수정 후 가능(사고유발 1) → b2 수정 → q1 재검수 발행 가능 → 감마 하 1 반영 |
+- 근거 시트(감마 봉인, law.go.kr 원문): `C:\job\project\malgnblog\_source-new-hire-legal-training.md` · `_source-supervisor-safety-training-16h.md` · `_source-serious-accident-training-records.md` · `_source-private-qualification-advertising.md` / AI 롤플레잉은 b3 작성 `_source-ai-roleplay-training.md`(논문 3편, q1 원문 대조)
+- 커버: 01-03분만 등록. 나머지 4장은 안티그래비티 이미지 생성 한도(429) 소진 → 12-30 15:20경 초기화 후 생성·등록 예정
+- 빌드 킥: 작업 스케줄러 `BlogPublishKick-0103~0107`(공개 2분·30분 뒤) 추가
+- 01-03(일)·01-04(월)… 주말 포함은 마스터 지정("하루에 하나씩")
 
 ## 디자인 (2026-12-23)
 - 새 테마 `_theme/contents.css`(종이색 바탕·먹색·짙은 초록, 선과 여백 중심) 적용, 좌우 배너 제거, 목차 오른쪽 고정
